@@ -21,10 +21,10 @@ const saco=(x,y,s,r=0)=>{C.save();C.translate(x,y);C.rotate(r);C.scale(s,s);C.dr
 // ---------- porta de casa ----------
 const CASA=layer(1300,2100,[c=>{c.fillStyle='#4a3a86';c.fillRect(0,0,1300,2100);cut(c,c=>rr(c,400,470,500,1090,[24,24,0,0]))},c=>{c.fillStyle='#7a5cae';rr(c,366,436,568,1124,[40,40,0,0]);cut(c,c=>rr(c,400,470,500,1100,[24,24,0,0]))},c=>{c.fillStyle='#33265f';c.fillRect(0,1560,1300,540)},c=>{c.fillStyle='#d977a4';c.beginPath();c.ellipse(650,1650,330,66,0,0,7);c.fill()},c=>{c.fillStyle='#f3c07e';c.beginPath();c.ellipse(650,1648,240,44,0,0,7);c.fill()}]);
 const FOLHA=layer(330,1180,[c=>{c.fillStyle='#93596a';poly(c,[[30,40],[250,-0+80],[250,1130],[30,1100]])},c=>{c.fillStyle='#a96a7b';poly(c,[[66,140],[214,165],[214,520],[66,520]]);poly(c,[[66,600],[214,600],[214,1040],[66,1022]]);c.fillStyle='#f3d08a';circ(c,226,590,13)}]);
-const VASO=layer(260,520,[c=>{c.fillStyle='#4aa06c';for(let i=0;i<7;i++){c.save();c.translate(130,330);c.rotate(-1.05+i*.35);c.beginPath();c.ellipse(0,-130,26,135,0,0,7);c.fill();c.restore()}},c=>{c.fillStyle='#e0956a';poly(c,[[60,320],[200,320],[180,490],[80,490]]);rr(c,50,304,160,34,8)}]);
+const VASO=layer(560,520,[c=>{c.fillStyle='#4aa06c';for(let i=0;i<7;i++){c.save();c.translate(280,330);c.rotate(-1.05+i*.35);c.beginPath();c.ellipse(0,-130,26,135,0,0,7);c.fill();c.restore()}},c=>{c.fillStyle='#e0956a';poly(c,[[210,320],[350,320],[330,490],[230,490]]);rr(c,200,304,160,34,8)}]);
 const HOOK=strip(['Você orou.','E o dia','testou você.'],100);
 function s0(t){const u=seg(t,.2,T.b1-.4),cam={...drift(t),z:1+.12*u,cy:1100};C.fillStyle='#ffd8a4';C.fillRect(0,0,W,H);const g=C.createLinearGradient(0,350,0,1600);g.addColorStop(0,'#8ea2ea');g.addColorStop(.5,'#ffc79a');g.addColorStop(1,'#ffedc0');C.fillStyle=g;C.fillRect(0,0,W,H);const sy=mix(1180,960,u);glow(540,sy,620,.8,'255,220,140');C.fillStyle='#fff3cf';circ(C,540,sy,120);
- put(CASA,-110,-60,1,cam);put(FOLHA,765,370,1.02,cam);put(VASO,60,1090,1.05,cam);
+ put(CASA,-110,-60,1,cam);put(FOLHA,765,370,1.02,cam);put(VASO,-90,1090,1.05,cam);
  const w=seg(t,T.a2-.3,T.a3+1),x=540,y=mix(1500,1610,w)-Math.abs(Math.sin(w*9.4))*16,s=mix(.92,1.1,w),[a,b,z]=at(x,y,1,cam);C.fillStyle='rgba(20,8,40,.35)';C.beginPath();C.ellipse(a,at(x,mix(1500,1610,w),1,cam)[1]+4,130*s,20,0,0,7);C.fill();
  const k=1-seg(t,T.a1+1.1,T.a2+.2);boneco(ELE,a,b,s*z,mix(-.10,-.24,k),mix(-.05,2.05,k));const[px,py]=pt(a,b,s*z);glow(px,py,560,.45);centelha(px,py,1.05+.06*Math.sin(t*4));anel(px,py,(t-.6)/1.9);
  strips(HOOK,120,cl(1-(t-(T.a3-.2))/.3))}
