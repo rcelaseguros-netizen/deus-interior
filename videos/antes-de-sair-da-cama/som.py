@@ -2,7 +2,7 @@
 import json,os,numpy as np,soundfile as sf
 from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter,sosfilt,resample_poly,fftconvolve
-H=os.path.dirname(os.path.abspath(__file__));q=json.load(open(H+'/tempo.json'));T,D,G=q['T'],q['D'],q['G'];Q=json.load(open(H+'/cues.json'))
+H=os.path.dirname(os.path.abspath(__file__));q=json.load(open(H+'/tempo.json'));T,D=q['T'],q['D'];Q=json.load(open(H+'/cues.json'))
 SR=48000;N=int(q['DUR']*SR);R=np.random.default_rng(4)
 mus=np.zeros((N,2));fx=np.zeros((N,2));vo=np.zeros(N)
 hz=lambda m:440*2**((m-69)/12)
@@ -55,52 +55,59 @@ def fogo(d,lo=300,hi=2600):
     t=tt(d);x=filt(R.standard_normal(len(t)),'band',[lo,hi]);g=.55+.45*filt(R.standard_normal(len(t)),'low',14)*18;return x*np.clip(g,0,1.6)*np.sin(np.pi*np.clip(t/d,0,1))**.6*.16
 def lamina(d=.8):
     t=tt(d);return(sopro(d,1500,9000)*.45+sum(np.sin(2*np.pi*f*t)*np.exp(-t*(5+i*2))for i,f in enumerate((2093,3322,4710)))*.05*(1-np.exp(-t*90)))
-# celular vibra, a luz acende
-for k in(0,.4):
-    t=tt(.24);add(fx,np.tanh(2*np.sin(2*np.pi*96*t))*np.sin(np.pi*t/.24)*.10,.05+k,1,.5)
+# a luz acende
 frase(.2,cu[1],[[45,57,60,64],[41,57,60,65],[48,60,64,67]],1)
-for j,m in enumerate([76,79,84,88]):add(fx,caixinha(m+12,4),T['a1']+1.7+j*.13,1,-.3+.2*j)
-frase(cu[1],cu[2],[[48,60,64,67],[43,59,62,67],[45,57,60,64],[41,57,60,65]],1.4)
-for i,k in enumerate(['b1','b2','b3','b4']):
-    add(fx,sopro(1.1,500,3500),T[k]-.2,.10,[-.3,.3,-.6,0][i])
-    for j in range(3):add(fx,caixinha([72,76,79,84][i]+12+[0,4,7][j]*(i!=1),3),T[k]+j*.1,.85,-.4+.4*j)
-add(fx,sopro(1.2,1500,6000),T['b3']+.8,.12)# folhas
-for t in Q['ora']:add(fx,papel(),t,.45);add(fx,caixinha(84),t+.05,.8)
-# tubo azul
-addp(pad([38,50,57,62],T['d2']-cu[2],a=1,cor=900)*1.2,cu[2]);add(fx,sopro(2.4,300,2600),T['d1']+.6,.17);t=tt(3);add(fx,np.sin(2*np.pi*(220*t+30*t*t))*np.sin(np.pi*t/3)**2*.05,T['d1']+.4)
-add(fx,grave(60,1),T['d1']+2.35,.8)
+for j,m in enumerate([76,79,84,88]):add(fx,caixinha(m+12,4),T['a1']+2.4+j*.13,1,-.3+.2*j)
+add(fx,sopro(.9,300,1800),T['a1']+1.6,.16)# lençol
+# a comitiva
+frase(cu[1],cu[2],[[48,60,64,67],[43,59,62,67],[45,57,60,64],[41,57,60,65],[48,60,64,72]],1.4)
+add(fx,sopro(2,400,5000),T['c0']-.3,.14);add(fx,grave(65,1.2),T['c0'],.5)
+for i,k in enumerate(['c1','c2','c3','c4','c5','c6']):
+    add(fx,sopro(1.1,500,3500),T[k]-.2,.08,[-.3,.5,0,-.5,.3,.6][i])
+    for j in range(3):add(fx,caixinha([72,76,79,84,88,74][i]+12+[0,4,7][j]*(i!=1),3),T[k]+j*.1,.75,-.4+.4*j)
+add(fx,sopro(1.3,1500,6000),T['c6']+.5,.12)# folhas
+for t,x in zip(Q['ele'],(fogo(.9),grave(58,.8)*.9,passaro(700,.3)*2.4,sopro(.9,900,6000)*.2)):add(fx,x,t,.8);add(fx,caixinha(88),t,.7)
+for j in range(5):add(fx,passaro(2500+j*170),T['c8']+.3+j*.42,.5,-.6+.3*j)
+# gratidão
+frase(cu[2],cu[3],[[41,57,60,69],[43,59,62,71],[48,60,64,67]],1.8,True)
+for j in range(14):add(fx,caixinha([84,88,91,96,86][j%5],2.5),T['g1']+1.6+j*.27,.42,(-1)**j*.5)
+# tubo azul e Arcanjo Miguel
+addp(pad([38,50,57,62],T['d2']-cu[3],a=1,cor=900)*1.2,cu[3]);add(fx,sopro(3.6,300,2600),T['d1']+.8,.15)
+add(fx,grave(60,1),T['d1']+4.4,.8)
+for j,m in enumerate([62,69,74,81]):add(fx,caixinha(m+12,4),T['d1']+2.6+j*.14,1,-.3+.2*j)
 # espada
-addp(pad([41,53,57,60],3.2,a=.8,cor=1000)*1.2,T['d2']-.2);addp(pad([43,55,59,62],T['d3']-T['d2']-3,a=.8,cor=1300)*1.2,T['d2']+2.7)
-add(fx,lamina(1.2),T['d2']-.1,1.0)
-for i,t in enumerate(sorted(Q['fios'])):add(fx,lamina(.55),t-.06,.36,(-1)**i*.4)
-add(fx,fogo(5.6,300,1800),T['d2'],.45)
+a=T['d2']-.2;e=T['v1'];n4=(e-a)/3
+for i,c in enumerate([[41,53,57,60],[43,55,59,62],[45,57,60,64]]):addp(pad(c,n4+.6,a=.8,cor=1000+i*200)*1.2,a+i*n4)
+add(fx,lamina(1.2),T['d2']-.1,.9)
+for i,t in enumerate(sorted(Q['fios'])):add(fx,lamina(.55),t-.06,.32,(-1)**i*.4)
+for k in range(3):add(fx,fogo(4.6,300,1800),T['d2']+k*3.6,.36)
 # fogo violeta
-frase(T['d3'],cu[3],[[45,57,60,64],[43,59,62,67]],2,True,6);add(fx,fogo(5.4),T['d3']+.3,1.0);add(fx,sopro(1.7,300,5000),T['d3']+.3,.2)
+frase(T['v1'],cu[4],[[45,57,60,64],[43,59,62,67],[48,60,64,72]],2,True,6);add(fx,sopro(2.1,300,5000),T['v1']+.8,.2)
+for k in range(2):add(fx,fogo(5.6),T['v1']+.8+k*4.2,.75)
+for j,m in enumerate([72,76,79,84,88]):add(fx,caixinha(m+12,3),T['v4']+.3+j*.12,.9,-.4+.2*j)
 # Terra
-addp(pad([41,53,60,64],T['e1']-cu[3],cor=900)*1.2,cu[3])
-for k,c,f in zip(['e1','e2','e3','e4'],[[41,57,60,69],[43,59,62,71],[45,60,64,72],[48,60,67,76]],[T['e2'],T['e3'],T['e4'],cu[4]]):
-    addp(pad(c,f-T[k],a=.5,r=1.6,cor=2100)*1.3,T[k]-.1);add(mus,piano(c[0],5,1.1),T[k]);add(fx,fogo(2.2),T[k]-.2,.65);add(fx,sopro(1.2,300,4000),T[k]-.35,.13)
+addp(pad([41,53,60,64],T['e1']-cu[4],cor=900)*1.2,cu[4])
+for k,c,f in zip(['e1','e2','e3','e4'],[[41,57,60,69],[43,59,62,71],[45,60,64,72],[48,60,67,76]],[T['e2'],T['e3'],T['e4'],cu[5]]):
+    addp(pad(c,f-T[k],a=.5,r=1.6,cor=2100)*1.3,T[k]-.1);add(mus,piano(c[0],5,1.1),T[k]);add(fx,fogo(2.2),T[k]-.2,.6);add(fx,sopro(1.2,300,4000),T[k]-.35,.12)
     for j,m in enumerate(c[1:]):add(fx,caixinha(m+24,3),T[k]+.1+j*.12,.9,-.4+.4*j)
-# oração, com pássaros chegando
-addp(pad([48,55,60,64],2,a=.8,cor=800)*.7,cu[4])
-for k,(a,b,ch) in enumerate([(T['r1'],T['r2'],[[45,57,60,64],[41,53,60,65],[43,55,59,62]]),(T['r2'],T['r3'],[[48,55,64,67],[43,55,59,67],[45,57,60,64]]),(T['r3'],cu[5],[[41,57,60,69],[43,59,62,71],[48,60,64,67],[48,60,64,72]])]):
-    frase(a,b,ch,1.1+.8*k,k==2);p=Q['rp'][k];add(fx,sopro(2,300,2400),p-.2,.11)
-    for j in range(3+k):add(fx,caixinha([72,76,79,84,88][j]+12,3),p+j*.11,.8,-.3+.2*j)
-t=T['r1']+3
+# orações, com pássaros
+frase(cu[5],cu[6],[[45,57,60,64],[41,57,60,69],[43,59,62,71],[48,60,64,72]],2,True)
+for t in Q['ora']:add(fx,papel(),t,.45);add(fx,caixinha(84),t+.05,.8)
+t=cu[5]+.8
 while t<q['DUR']-1.5:
     f=2300+R.random()*1500;pn=R.random()*1.6-.8
-    for j in range(2+int(R.random()*3)):add(fx,passaro(f+j*120),t+j*.17,.35+.45*min(1,(t-T['r1'])/16),pn)
+    for j in range(2+int(R.random()*3)):add(fx,passaro(f+j*120),t+j*.17,.6,pn)
     t+=1.4+R.random()*2.2
 # pé direito
-frase(cu[5],q['DUR']-1.2,[[41,57,60,69],[43,59,62,71],[48,60,64,67]],2.6,True,5)
+frase(cu[6],q['DUR']-1.2,[[41,57,60,69],[43,59,62,71],[48,60,64,67]],2.6,True,5)
 add(fx,grave(74,.6),Q['pouso'],1.3);add(fx,sopro(.12,300,1500),Q['pouso']-.02,.5)
 for j,m in enumerate([72,76,79,84,88,91]):add(fx,caixinha(m+12,3),Q['pouso']+.08+j*.09,1,-.5+.2*j)
-for x in(-.1,.35):add(fx,papel(),T['h2']+x,.35)
+for x in(1.8,2.2):add(fx,papel(),T['h2']+x,.35)
 # voz
 for k in T:
     x,s=sf.read(f'{H}/voz/{k}.wav');x=resample_poly(x,SR,s);x=filt(x,'high',85)
     env=np.sqrt(np.convolve(x**2,np.ones(960)/960,'same'))+1e-5;g=np.minimum(1,(.09/env)**.45);x=x*g
-    a=np.abs(x)>.01;x*=.115/np.sqrt(np.mean(x[a]**2));add(vo,x,T[k])
+    a=np.abs(x)>.01;x*=np.clip(.115/np.sqrt(np.mean(x[a]**2)),.5,2.2);add(vo,x,T[k])
 ir=R.standard_normal((int(1.8*SR),2))*np.exp(-tt(1.8)*3.4)[:,None];ir[:,0]=filt(ir[:,0],'low',3500);ir[:,1]=filt(ir[:,1],'low',3500);ir/=np.sqrt((ir**2).sum(0))
 rev=lambda x:np.stack([fftconvolve(x[:,c],ir[:,c])[:N]for c in(0,1)],1)
 v2=np.stack([vo,vo],1);act=uniform_filter1d((np.abs(vo)>.012).astype(float),14400,mode='constant');duck=1-.42*np.clip(act*1.6,0,1)
