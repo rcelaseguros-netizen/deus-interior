@@ -1,5 +1,6 @@
 """Trilha, efeitos e mixagem, tudo sintetizado aqui. Lê tempo.json e cues.json."""
 import json,os,numpy as np,soundfile as sf
+from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter,sosfilt,resample_poly,fftconvolve
 H=os.path.dirname(os.path.abspath(__file__));q=json.load(open(H+'/tempo.json'));T,D,G=q['T'],q['D'],q['G'];Q=json.load(open(H+'/cues.json'))
 SR=48000;N=int(q['DUR']*SR);R=np.random.default_rng(4)
@@ -87,7 +88,7 @@ for k in T:
     a=np.abs(x)>.01;x*=.115/np.sqrt(np.mean(x[a]**2));add(vo,x,T[k])
 ir=R.standard_normal((int(1.8*SR),2))*np.exp(-tt(1.8)*3.4)[:,None];ir[:,0]=filt(ir[:,0],'low',3500);ir[:,1]=filt(ir[:,1],'low',3500);ir/=np.sqrt((ir**2).sum(0))
 rev=lambda x:np.stack([fftconvolve(x[:,c],ir[:,c])[:N]for c in(0,1)],1)
-v2=np.stack([vo,vo],1);act=np.convolve((np.abs(vo)>.012).astype(float),np.ones(14400)/14400,'same');duck=1-.42*np.clip(act*1.6,0,1)
+v2=np.stack([vo,vo],1);act=uniform_filter1d((np.abs(vo)>.012).astype(float),14400,mode='constant');duck=1-.42*np.clip(act*1.6,0,1)
 rms=lambda x:20*np.log10(np.sqrt(np.mean(x**2))+1e-9)
 m=(mus+.35*rev(mus));m*=10**((-26-rms(m))/20)*duck[:,None]
 F=fx*.55+.2*rev(fx)

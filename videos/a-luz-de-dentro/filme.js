@@ -26,12 +26,14 @@ function s0(t){const k=ss((t-T.a1-1.2)/(cuts[1]-T.a1-1.0)),z=1.02+.03*t+2.2*k*k,
 // ---------- 2. a Fonte ----------
 const FC=['#1b1244','#2f1d66','#55307f','#94488d','#d9807f','#f2bd76'],FR=[640,520,405,300,205,125],FN=[16,14,12,12,10,8];
 const FONTE=FC.map((col,i)=>layer(2240,2240,[c=>{c.fillStyle=col;c.fillRect(0,0,2240,2240);cut(c,c=>{c.beginPath();for(let a=0;a<=360;a++){const u=a*Math.PI/180,r=FR[i]*(1+.16*Math.abs(Math.sin(u*FN[i]/2)));c[a?'lineTo':'moveTo'](1120+Math.cos(u)*r,1120+Math.sin(u)*r)}c.fill()})}],{sb:34,sy:16,rim:'rgba(255,224,170,.7)'}));
+const ONDA=['#f0a98a','#a8558f','#4a2f86','#241650'].map((col,i)=>layer(1700,760,[c=>{c.fillStyle=col;c.beginPath();c.moveTo(0,760);c.lineTo(0,90);for(let x=0;x<=1700;x+=10)c.lineTo(x,90+Math.sin(x/(105-i*6)+i)*30+Math.sin(x/47+i*2)*7);c.lineTo(1700,760);c.fill()}],{sb:26,sy:-8,rim:'rgba(255,232,185,.85)'}));
 const TUDO=strip(['Tudo é Deus'],100);
 const SP=(()=>{const r=rng(31);return[...Array(46)].map(()=>[r()*6.283,.5+r()*.9,r()*1.5,.25+r()*.35])})();
 function s1(t){const u=t-cuts[1],cx=540,cy=930;C.fillStyle='#fff0c4';C.fillRect(0,0,W,H);glow(cx,cy,300,.9,'255,250,225');
  for(let i=5;i>=0;i--){const o=back(cl((u-.1-(5-i)*.13)/1.1)),s=mix(.25,1,o)*(1+.02*Math.sin(t*.9+i))*(1+.035*(6-i)*seg(t,T.b2,cuts[2]));C.save();C.translate(cx,cy);C.rotate((i%2?1:-1)*(t*.035+.3*(1-o)));C.scale(Math.max(s,.72),Math.max(s,.72));C.drawImage(FONTE[i],-1120,-1120);C.restore()}
  glow(cx,cy,900,.42+.08*Math.sin(t*2),'255,205,120');glow(cx,cy,300,.8,'255,244,210');
  for(const[a,v,d,s]of SP){const q=(t-T.b3+.5-d)/2.6;if(q>0&&q<1)centelha(cx+Math.cos(a+q*.7)*q*v*900,cy+Math.sin(a+q*.7)*q*v*900,s*(.4+q),Math.sin(q*Math.PI))}
+ {const m0=seg(t,T.b2-.2,T.b2+1.3)*(1-seg(t,T.b4+.2,cuts[2]));if(m0>0)ONDA.forEach((o,i)=>C.drawImage(o,-310+Math.sin(t*(.7+i*.12)+i*1.7)*70,1230+i*105+(1-m0)*(760-i*60)+Math.sin(t*1.1+i)*14))}
  const m=seg(t,T.b3+.2,T.b3+2);if(m>0)centelha(cx,mix(cy,820,m),mix(.3,1.5,m),m);
  const w=1-u/.5;if(w>0){C.fillStyle=`rgba(255,244,210,${w})`;C.fillRect(0,0,W,H)}
  strips(TUDO,190,cl((t-T.b1)/.4)*cl(1-(t-T.b3+.1)/.3))}
@@ -141,9 +143,9 @@ function s5(t){const u=t-cuts[5],cam={...drift(t),z:1.05-.05*ss(u/6)};grad([[0,'
 
 // ---------- legendas ----------
 const CAP=[];const leg=(id,s,y=1560,ate)=>CAP.push({a:T[id],b:ate??fim(id)+.35,s,y});
-leg('b2',['A Consciência Suprema,','em que tudo existe.'],1600);leg('b3',['E você é uma centelha','dessa luz.'],1600);
-leg('c1',['Um dia, a centelha desceu à Terra','e vestiu um corpo,'],1650,T.c2-.1);leg('c2',['para viver, sentir e aprender.'],1650);
-leg('d1',['Aí veio a conta para pagar.'],1560,T.d2-.08);leg('d2',['O trânsito.'],1560,T.d3-.08);leg('d3',['A discussão em casa.'],1560,T.d4-.08);leg('d4',['O cansaço.'],1560);leg('d5',['E, no meio de tudo,','você esqueceu quem é.'],1560,fim('d5')+.7);leg('e1',['Mas a sua luz','nunca se apagou.'],1560);
+leg('b2',['Como um oceano,','em que toda a criação existe.'],1600);leg('b4',['Uma mônada.','Uma consciência.'],1600);leg('b3',['E você é uma centelha','dessa luz.'],1600,T.b4-.08);
+leg('c1',['Um dia, a centelha desceu à Terra','e vestiu um corpo,'],1650,T.c2-.1);leg('c2',['para aprender','o amor incondicional.'],1650);
+leg('d1',['Aí veio a conta para pagar.'],1560,T.d2-.08);leg('d2',['O trânsito.'],1560,T.d3-.08);leg('d3',['A discussão em casa.'],1560,T.d4-.08);leg('d4',['O cansaço.'],1560);leg('d5',['E, no meio de tudo,','você esqueceu quem é.'],1560,fim('d5')+.7);leg('e1',['Mas a sua luz','nunca se apagou.'],1560,T.e2-.08);leg('e2',['É impossível apagar.'],1560);
 leg('f0',['E você nunca esteve só.','Peça ajuda:'],1650,T.f1-.08);leg('f1',['aos seus guias,'],1650,T.f2-.08);leg('f2',['aos anjos,'],1650,T.f3-.08);leg('f3',['aos seres de luz,'],1650,T.f4-.08);leg('f4',['à sua família estelar.'],1650);leg('g1',['Ponha a mão no peito,','e repita comigo.'],1650,fim('g1')+.6);
 for(const r of RR)CAP.push({a:T[r],b:fim(r)+.7,y:1650,pray:r,s:['Eu existo no Criador,','e o Criador existe em mim.']});
 leg('h1',['Toda semana, uma história','para lembrar quem você é.'],1500,T.h2-.35);CAP.at(-1).s=['Toda semana, uma história do dia a dia,','para você lembrar quem é.'];CAP.at(-1).z=50;
