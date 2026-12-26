@@ -3,7 +3,7 @@ import {W,H,C,cl,ss,seg,mix,back,rng,mk,layer,poly,rr,circ,cut,glow,at} from './
 const estrelas=(n,s,w,h)=>{const r=rng(s);return[...Array(n)].map(()=>[r()*w,r()*h,1+r()*2.6,r()*6,r()])};
 const EST=estrelas(150,5,W,H);
 const ceu=(t,dy=0,al=1,wrap=H)=>{for(const[x,y,r,p,q]of EST){C.globalAlpha=al*(.4+.4*Math.sin(t*2+p));C.fillStyle=q<.2?'#ffc6e2':q<.4?'#a9c1ff':'#ffeccb';circ(C,x,(((y+dy*(.5+q*.5))%wrap)+wrap)%wrap,r)}C.globalAlpha=1};
-const centelha=(x,y,s,a=1)=>{glow(x,y,210*s,.85*a,'255,195,95');glow(x,y,80*s,.9*a,'255,240,200');C.globalAlpha=a;C.fillStyle='#fff8e0';circ(C,x,y,15*s);C.globalCompositeOperation='screen';C.fillStyle='rgba(255,236,180,.75)';for(const[a,b]of[[70,4],[4,70]]){C.beginPath();C.ellipse(x,y,a*s,b*s,0,0,7);C.fill()}C.globalCompositeOperation='source-over';C.globalAlpha=1};
+const centelha=(x,y,s,a=1)=>{if(s<=0||a<=0)return;glow(x,y,210*s,.85*a,'255,195,95');glow(x,y,80*s,.9*a,'255,240,200');C.globalAlpha=a;C.fillStyle='#fff8e0';circ(C,x,y,15*s);C.globalCompositeOperation='screen';C.fillStyle='rgba(255,236,180,.75)';for(const[a,b]of[[70,4],[4,70]]){C.beginPath();C.ellipse(x,y,a*s,b*s,0,0,7);C.fill()}C.globalCompositeOperation='source-over';C.globalAlpha=1};
 const anel=(x,y,u,R=1050,a=.5)=>{if(u<=0||u>=1)return;C.globalCompositeOperation='screen';C.strokeStyle=`rgba(255,215,140,${a*(1-u)})`;C.lineWidth=34*(1-u)+3;C.beginPath();C.arc(x,y,80+u*R,0,7);C.stroke();C.globalCompositeOperation='source-over'};
 const pessoa=(o)=>layer(460,900,[c=>{c.fillStyle=o.calca;poly(c,[[165,520],[295,520],[300,860],[240,860],[230,600],[220,860],[160,860]])},
  c=>{c.fillStyle=o.pele;rr(c,204,150,52,70,18)},

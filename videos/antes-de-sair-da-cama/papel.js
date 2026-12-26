@@ -20,7 +20,7 @@ const poly=(c,p)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x
 const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fill()};
 const circ=(c,x,y,r)=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()};
 const cut=(c,f)=>{c.globalCompositeOperation='destination-out';c.fillStyle='#000';f(c);c.globalCompositeOperation='source-over'};
-const glow=(x,y,r,a,col='255,190,95')=>{if(a<=0)return;const g=C.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.25,`rgba(${col},${a*.55})`);g.addColorStop(.6,`rgba(${col},${a*.14})`);g.addColorStop(1,`rgba(${col},0)`);C.globalCompositeOperation='screen';C.fillStyle=g;C.fillRect(x-r,y-r,2*r,2*r);C.globalCompositeOperation='source-over'};
+const glow=(x,y,r,a,col='255,190,95')=>{if(r<=0)return;if(a<=0)return;const g=C.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.25,`rgba(${col},${a*.55})`);g.addColorStop(.6,`rgba(${col},${a*.14})`);g.addColorStop(1,`rgba(${col},0)`);C.globalCompositeOperation='screen';C.fillStyle=g;C.fillRect(x-r,y-r,2*r,2*r);C.globalCompositeOperation='source-over'};
 const grad=(stops)=>{const g=C.createLinearGradient(0,0,0,H);stops.forEach(([p,c])=>g.addColorStop(p,c));C.fillStyle=g;C.fillRect(0,0,W,H)};
 const txt=(c,s,x,y,z,col,w=700,al='center')=>{c.font=`${w} ${z}px Lora`;c.textAlign=al;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y)};
 // câmera: zoom em torno de um ponto, com paralaxe por profundidade p
